@@ -2,6 +2,10 @@
 
 A small color palette generator built with plain HTML, CSS and JavaScript.
 
+![Preview of the Palette Generator app](./preview.png)
+
+**Live demo:** [theiliya.github.io/palette-generator](https://theiliya.github.io/palette-generator/)
+
 ## Features
 
 - Generates a palette of 5 related colors
@@ -20,3 +24,7 @@ Open `index.html` in any modern browser. There is nothing to install.
 - Creating and updating elements from an array of data with DOM methods
 - Event handling for clicks and keyboard shortcuts
 - Using the Clipboard API with a fallback for older browsers
+
+## License
+
+MIT
