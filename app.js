@@ -1,12 +1,14 @@
 const paletteEl = document.getElementById("palette");
 const generateBtn = document.getElementById("generate");
 const copyCssBtn = document.getElementById("copyCss");
+const undoBtn = document.getElementById("undoBtn");
 const toast = document.getElementById("toast");
 
 const SWATCH_COUNT = 5;
 
 let colors = [];
 let toastTimer = null;
+let previousColors = null;
 
 function randomInt(min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -84,6 +86,7 @@ function toggleLock(index) {
 
 function render() {
   paletteEl.innerHTML = "";
+  undoBtn.disabled = previousColors === null;
 
   colors.forEach((color, index) => {
     const swatch = document.createElement("article");
@@ -122,16 +125,26 @@ function render() {
 function generatePalette() {
   const baseHue = randomInt(0, 359);
 
-  colors = Array.from({ length: SWATCH_COUNT }, (_, index) => {
+  const nextColors = Array.from({ length: SWATCH_COUNT }, (_, index) => {
     const existing = colors[index];
     if (existing && existing.locked) return existing;
     return { hex: createColor(baseHue, index), locked: false };
   });
 
+  previousColors = colors.length ? colors.map((color) => ({ ...color })) : null;
+  colors = nextColors;
+  render();
+}
+
+function undoPalette() {
+  if (!previousColors) return;
+  colors = previousColors;
+  previousColors = null;
   render();
 }
 
 generateBtn.addEventListener("click", generatePalette);
+undoBtn.addEventListener("click", undoPalette);
 copyCssBtn.addEventListener("click", copyCssVariables);
 
 document.addEventListener("keydown", (event) => {

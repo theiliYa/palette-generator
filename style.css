@@ -70,6 +70,16 @@ h1 {
   transform: scale(0.98);
 }
 
+.secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.secondary:disabled:hover {
+  background: #ffffff;
+  border-color: #d9d9e3;
+}
+
 .generate {
   padding: 12px 24px;
   border: none;
