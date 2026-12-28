@@ -2,8 +2,6 @@
 
 A small color palette generator built with plain HTML, CSS and JavaScript.
 
-![Preview of the Palette Generator app](./preview.png)
-
 **Live demo:** [theiliya.github.io/palette-generator](https://theiliya.github.io/palette-generator/)
 
 ## Features
