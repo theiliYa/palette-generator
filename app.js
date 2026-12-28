@@ -1,5 +1,6 @@
 const paletteEl = document.getElementById("palette");
 const generateBtn = document.getElementById("generate");
+const copyCssBtn = document.getElementById("copyCss");
 const toast = document.getElementById("toast");
 
 const SWATCH_COUNT = 5;
@@ -45,12 +46,12 @@ function showToast(message) {
   toastTimer = setTimeout(() => toast.classList.remove("show"), 1600);
 }
 
-async function copyColor(hex) {
+async function copyText(text) {
   try {
-    await navigator.clipboard.writeText(hex);
+    await navigator.clipboard.writeText(text);
   } catch {
     const area = document.createElement("textarea");
-    area.value = hex;
+    area.value = text;
     area.setAttribute("readonly", "");
     area.style.position = "fixed";
     area.style.opacity = "0";
@@ -59,8 +60,21 @@ async function copyColor(hex) {
     document.execCommand("copy");
     area.remove();
   }
+}
 
+async function copyColor(hex) {
+  await copyText(hex);
   showToast(`${hex.toUpperCase()} copied`);
+}
+
+function buildCssVariables() {
+  const lines = colors.map((color, index) => `  --color-${index + 1}: ${color.hex};`);
+  return `:root {\n${lines.join("\n")}\n}`;
+}
+
+async function copyCssVariables() {
+  await copyText(buildCssVariables());
+  showToast("CSS variables copied");
 }
 
 function toggleLock(index) {
@@ -118,6 +132,7 @@ function generatePalette() {
 }
 
 generateBtn.addEventListener("click", generatePalette);
+copyCssBtn.addEventListener("click", copyCssVariables);
 
 document.addEventListener("keydown", (event) => {
   if (event.code !== "Space") return;
