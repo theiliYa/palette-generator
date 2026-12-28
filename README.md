@@ -12,6 +12,7 @@ A small color palette generator built with plain HTML, CSS and JavaScript.
 - Click a color to copy its hex code (shows a short "copied" message)
 - Lock colors you like, then generate again to keep them
 - Picks dark or light text automatically based on the background brightness
+- Copy the whole palette as CSS variables (`--color-1` … `--color-5`)
 - Press `Space` to generate a new palette
 
 ## Run it
